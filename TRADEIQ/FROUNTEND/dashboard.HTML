@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TRADEIQ - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <div>↗</div>
+            <span>TRADE<span>IQ</span></span>
+        </div>
+
+        <div class="nav-links">
+            <a class="active" href="dashboard.HTML">Dashboard</a>
+            <a href="stock.HTML">Stocks</a>
+            <a href="trading.HTML">Order Matching</a>
+            <a href="paper%20trading.HTML">Paper Trading</a>
+        </div>
+
+        <div class="nav-user">
+            <span>₹</span>
+            <div>
+                <small>Virtual Balance</small>
+                <strong id="navBalance">₹1,00,000</strong>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+
+        <section class="dashboard-header">
+            <div>
+
+                <p class="green-text">
+                    MARKET DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome back,
+                    <span id="dashboardUser">
+                        Trader
+                    </span>!
+                </h1>
+
+                <p>
+                    Monitor the market and practice
+                    your trading strategy.
+                </p>
+
+            </div>
+
+
+            <div class="market-open">
+
+                <span></span>
+
+                <span data-market-session>MARKET OPEN</span>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-actions">
+            <div class="panel-header">
+                <h2>Quick Actions</h2>
+            </div>
+
+            <div class="action-grid">
+                <button class="action-card" type="button" onclick="window.location.href='trading.HTML'">
+                    <span class="action-icon">📈</span>
+                    <span>Order Matching</span>
+                    <small>Match BUY and SELL limit orders</small>
+                </button>
+
+                <button class="action-card" type="button" onclick="window.location.href='paper%20trading.HTML'">
+                    <span class="action-icon">💰</span>
+                    <span>Paper Trading</span>
+                    <small>Manage virtual cash and holdings</small>
+                </button>
+
+                <button class="action-card learning-card" type="button" onclick="window.location.href='learning.html'">
+                    <span class="action-icon">📚</span>
+                    <span>Stock Market Learning</span>
+                    <small>Learn trading and investing</small>
+                </button>
+
+                <button class="action-card news-card" type="button" onclick="window.location.href='news.html'">
+                    <span class="action-icon">📰</span>
+                    <span>Market News</span>
+                    <small>Read market information</small>
+                </button>
+            </div>
+        </section>
+
+
+        <!-- INDEX CARDS -->
+
+        <section class="index-grid">
+
+
+            <div class="index-card">
+
+                <div class="index-top">
+
+                    <span>
+                        NIFTY 50
+                    </span>
+
+                    <b>
+                        NSE
+                    </b>
+
+                </div>
+
+                <h2 id="niftyPrice">
+                    Loading...
+                </h2>
+
+                <p id="niftyChange">
+                    Loading...
+                </p>
+
+            </div>
+
+
+            <div class="index-card">
+
+                <div class="index-top">
+
+                    <span>
+                        SENSEX
+                    </span>
+
+                    <b>
+                        BSE
+                    </b>
+
+                </div>
+
+                <h2 id="sensexPrice">
+                    Loading...
+                </h2>
+
+                <p id="sensexChange">
+                    Loading...
+                </p>
+
+            </div>
+
+
+            <div class="index-card">
+
+                <div class="index-top">
+
+                    <span>
+                        BANK NIFTY
+                    </span>
+
+                    <b>
+                        NSE
+                    </b>
+
+                </div>
+
+                <h2 id="bankPrice">
+                    Loading...
+                </h2>
+
+                <p id="bankChange">
+                    Loading...
+                </p>
+
+            </div>
+
+
+            <div class="index-card balance-card">
+
+                <div class="index-top">
+
+                    <span>
+                        VIRTUAL BALANCE
+                    </span>
+
+                </div>
+
+                <h2 id="dashboardBalance">
+                    ₹1,00,000
+                </h2>
+
+                <p class="green-text">
+                    Paper Trading
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-grid">
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Market Watch
+                    </h2>
+
+                    <a href="stock.HTML">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <div id="dashboardStocks"
+                     class="mini-stocks">
+
+                    <div>
+                        Loading market data...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="project-info">
+
+            <h2>
+                About TRADEIQ
+            </h2>
+
+            <p>
+
+                TRADEIQ is a stock market learning
+                and paper trading platform. It allows
+                students to understand stock prices,
+                buy and sell orders, portfolios and
+                order matching without using real money.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

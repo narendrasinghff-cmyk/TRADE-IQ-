@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TRADEIQ - Paper Trading</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="paper-trading-page">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+
+        <div>↗</div>
+
+        <span>
+            TRADE<span>IQ</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="dashboard.HTML">
+            Dashboard
+        </a>
+
+        <a href="stock.HTML">
+            Stocks
+        </a>
+
+        <a href="trading.HTML">
+            Trading
+        </a>
+
+        <a class="active"
+           href="paper%20trading.HTML">
+            Paper Trading
+        </a>
+
+    </div>
+
+
+    <div class="nav-user">
+
+        <span>₹</span>
+
+        <div>
+
+            <small>
+                Virtual Balance
+            </small>
+
+            <strong id="navBalance">
+                ₹1,00,000
+            </strong>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="page-container">
+
+
+    <!-- ================= PAGE HEADING ================= -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <p class="green-text">
+                LIVE PAPER TRADING
+            </p>
+
+            <h1>
+                Paper Trading Terminal
+            </h1>
+
+            <p>
+                Practice trading with real market movement using virtual money.
+            </p>
+
+        </div>
+
+        <button class="heading-action"
+                type="button"
+                onclick="showPaperView('trade'); document.getElementById('paperOrder').scrollIntoView({behavior:'smooth',block:'center'})">
+            + New order
+        </button>
+
+    </div>
+
+
+    <section class="paper-share-summary" aria-labelledby="shareSummaryTitle">
+        <div class="paper-share-summary-header">
+            <div>
+                <small>YOUR SHARE PORTFOLIO</small>
+                <h2 id="shareSummaryTitle">Open positions</h2>
+            </div>
+            <button class="small-trade-button"
+                    type="button"
+                    onclick="showPaperView('portfolio')">
+                Portfolio details
+            </button>
+        </div>
+        <div id="paperShareSummary" class="paper-share-summary-list" aria-live="polite">
+            <p>No open share positions yet.</p>
+        </div>
+    </section>
+
+
+
+    <!-- ================= MARKET SELECTOR ================= -->
+
+    <section id="paperTradeView" class="paper-view" data-paper-view="trade">
+    <section class="market-terminal">
+
+
+        <div class="market-topbar">
+
+
+            <div class="company-selector">
+
+                <label for="paperStock">
+                    COMPANY
+                </label>
+
+                <select id="paperStock">
+
+                    <option value="RELIANCE">
+                        RELIANCE INDUSTRIES
+                    </option>
+
+                    <option value="TCS">
+                        TCS
+                    </option>
+
+                    <option value="INFY">
+                        INFOSYS
+                    </option>
+
+                    <option value="HDFCBANK">
+                        HDFC BANK
+                    </option>
+
+                    <option value="ICICIBANK">
+                        ICICI BANK
+                    </option>
+
+                    <option value="SBIN">
+                        STATE BANK OF INDIA
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="terminal-market-status">
+
+                <span class="market-dot"></span>
+
+                <span data-market-session>
+                    MARKET OPEN
+                </span>
+
+                <small id="marketFeedStatus">
+                    CHECKING PRICE FEED
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= STOCK INFORMATION ================= -->
+
+        <div class="stock-market-info">
+
+
+            <div>
+
+                <small>
+                    SELECTED STOCK
+                </small>
+
+                <h2 id="selectedStockName">
+                    RELIANCE INDUSTRIES
+                </h2>
+
+            </div>
+
+
+            <div class="live-price-box">
+
+                        <small>SELECTED STOCK PRICE</small>
+
+                <h2 id="livePrice">
+                    ₹1,425.60
+                </h2>
+
+                <span id="priceChange"
+                      class="price-positive">
+
+                    +₹0.00 (0.00%)
+
+                </span>
+
+            </div>
+
+
+            <div class="market-stat">
+
+                <small>
+                    OPEN
+                </small>
+
+                <strong id="stockOpen">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="market-stat">
+
+                <small>
+                    HIGH
+                </small>
+
+                <strong id="stockHigh">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+            <div class="market-stat">
+
+                <small>
+                    LOW
+                </small>
+
+                <strong id="stockLow">
+                    ₹0.00
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= TRADING TERMINAL ================= -->
+
+        <div class="trading-terminal">
+
+
+            <!-- ================= CHART ================= -->
+
+            <div class="chart-workspace">
+
+            <div class="chart-panel">
+
+
+                <div class="chart-header">
+
+
+                    <div>
+
+                        <h3>
+                            Price Chart
+                        </h3>
+
+                        <span id="chartStockName">
+                            RELIANCE
+                        </span>
+
+                        <span id="chartDataStatus" aria-live="polite">
+                            Loading historical OHLC...
+                        </span>
+
+                        <span id="paperPositionStatus"
+                              class="paper-position-status"
+                              aria-live="polite">
+                            NO OPEN POSITION
+                        </span>
+
+                    </div>
+
+
+                    <div class="timeframe-buttons"
+                        role="group"
+                        aria-label="Chart timeframe">
+
+                        <button class="timeframe active"
+                            type="button"
+                            aria-pressed="true"
+                                onclick="changeTimeframe('1min', this)">
+                            1m
+                        </button>
+
+                        <button class="timeframe"
+                            type="button"
+                            aria-pressed="false"
+                                onclick="changeTimeframe('5min', this)">
+                            5m
+                        </button>
+
+                        <button class="timeframe"
+                            type="button"
+                            aria-pressed="false"
+                                onclick="changeTimeframe('15min', this)">
+                            15m
+                        </button>
+
+                        <button class="timeframe"
+                            type="button"
+                            aria-pressed="false"
+                                onclick="changeTimeframe('1h', this)">
+                            1H
+                        </button>
+
+                        <button class="timeframe"
+                            type="button"
+                            aria-pressed="false"
+                                onclick="changeTimeframe('1day', this)">
+                            1D
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Candlestick chart will be rendered here -->
+
+                <div id="candlestickChart"
+                     class="candlestick-chart">
+
+                    <div class="chart-loading">
+
+                        <div class="loading-circle"></div>
+
+                        <p>
+                            Loading market data...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <section class="position-panel" aria-labelledby="positionPanelTitle">
+
+                <div class="position-panel-header">
+                    <div>
+                        <h3 id="positionPanelTitle">Open trade</h3>
+                        <p>Live P/L updates with the selected trade's market price.</p>
+                    </div>
+                    <span id="selectedTradeStatus" class="position-status">NO TRADE SELECTED</span>
+                </div>
+
+                <div class="position-selector">
+                    <label for="openPaperTrade">Select position</label>
+                    <select id="openPaperTrade">
+                        <option value="">Select an open trade</option>
+                    </select>
+                </div>
+
+                <div class="selected-trade-summary" aria-live="polite">
+                    <div class="selected-trade-pnl">
+                        <small>SELECTED TRADE P/L</small>
+                        <strong id="selectedTradePnl">--</strong>
+                        <span id="selectedTradePnlPercent">Select an open trade</span>
+                    </div>
+                    <div class="position-metric">
+                        <small>ENTRY</small>
+                        <strong id="selectedTradeEntryPrice">--</strong>
+                    </div>
+                    <div class="position-metric">
+                        <small>MARK</small>
+                        <strong id="selectedTradeMarkPrice">--</strong>
+                    </div>
+                    <div class="position-metric">
+                        <small>QUANTITY</small>
+                        <strong id="selectedTradeQuantity">--</strong>
+                    </div>
+                    <div class="position-metric">
+                        <small>LEVERAGE</small>
+                        <strong id="selectedTradeLeverage">--</strong>
+                    </div>
+                </div>
+
+                <div class="position-risk-controls" aria-label="Selected trade risk controls">
+                    <div class="position-risk-field">
+                        <label for="selectedTradeStopLoss">Stop loss</label>
+                        <div class="position-risk-action">
+                            <input id="selectedTradeStopLoss"
+                                   type="number"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Price">
+                            <button id="selectedTradeStopLossButton"
+                                    type="button"
+                                    onclick="setSelectedTradeRisk('stopLoss')">
+                                Set
+                            </button>
+                        </div>
+                    </div>
+                    <div class="position-risk-field">
+                        <label for="selectedTradeTakeProfit">Take profit</label>
+                        <div class="position-risk-action">
+                            <input id="selectedTradeTakeProfit"
+                                   type="number"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="Price">
+                            <button id="selectedTradeTakeProfitButton"
+                                    type="button"
+                                    onclick="setSelectedTradeRisk('takeProfit')">
+                                Set
+                            </button>
+                        </div>
+                    </div>
+                    <button class="stop-trade-button"
+                            id="stopPaperTradeButton"
+                            type="button"
+                            onclick="stopPaperTrade()"
+                            disabled>
+                        CLOSE SELECTED TRADE
+                    </button>
+                </div>
+
+                <p id="positionMessage" class="trade-message" aria-live="polite"></p>
+
+            </section>
+
+            </div>
+
+
+
+            <!-- ================= ORDER PANEL ================= -->
+
+            <div class="order-panel" id="paperOrder">
+
+
+                <div class="order-panel-header">
+
+                    <h3>
+                        Place Order
+                    </h3>
+
+                    <span class="paper-badge">
+                        PAPER
+                    </span>
+
+                </div>
+
+
+
+                <!-- BUY / SELL -->
+
+                 <div class="buy-sell-buttons"
+                     role="group"
+                     aria-label="Order side">
+
+                        <button id="paperBuyButton"
+                            class="trade-type active"
+                            type="button"
+                            aria-pressed="true"
+                            onclick="selectOrderType('BUY')">
+
+                        BUY
+
+                    </button>
+
+
+                        <button id="paperSellButton"
+                            class="trade-type"
+                            type="button"
+                            aria-pressed="false"
+                            onclick="selectOrderType('SELL')">
+
+                        SELL
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- ORDER TYPE -->
+
+                <div class="order-fields-grid">
+
+                <div class="order-field">
+
+                    <label for="paperOrderType">
+                        Order Type
+                    </label>
+
+                            <select id="paperOrderType">
+
+                        <option value="MARKET">
+                            MARKET
+                        </option>
+
+                        <option value="LIMIT">
+                            LIMIT
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PRICE -->
+
+                <div class="order-field">
+
+                    <label id="paperQuantityLabel" for="paperQuantity">
+                        Base shares
+                    </label>
+
+                    <input id="paperQuantity"
+                           type="number"
+                           min="1"
+                           step="1"
+                           value="1">
+
+                </div>
+
+
+
+                <!-- QUANTITY -->
+
+                <div class="order-field">
+
+                    <label for="paperPrice">
+                        Price
+                    </label>
+
+                    <div class="input-with-symbol">
+
+                        <span>₹</span>
+
+                        <input id="paperPrice"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               readonly
+                               placeholder="Live market price">
+
+                    </div>
+
+                </div>
+
+
+                <div class="order-field">
+                    <label for="paperLeverage">Leverage</label>
+                    <select id="paperLeverage">
+                        <option value="1">1x</option>
+                        <option value="2">2x</option>
+                        <option value="5">5x</option>
+                        <option value="10">10x</option>
+                    </select>
+                </div>
+
+                </div>
+
+
+                <div class="risk-controls">
+
+                    <label for="paperStopLoss">
+                        Stop loss
+                        <input id="paperStopLoss"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Off">
+                    </label>
+
+                    <label for="paperTakeProfit">
+                        Take profit
+                        <input id="paperTakeProfit"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Off">
+                    </label>
+
+                </div>
+
+
+
+                <!-- LEVERAGED ORDER SUMMARY -->
+
+                <div class="order-summary">
+
+
+                    <div>
+
+                        <span>
+                            Market Price
+                        </span>
+
+                        <strong id="orderMarketPrice">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Quantity
+                        </span>
+
+                        <strong id="orderQuantity">
+                            1
+                        </strong>
+
+                    </div>
+
+
+                    <div class="order-total">
+
+                        <span>
+                            Total Exposure
+                        </span>
+
+                        <strong id="paperOrderTotal">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Required Margin
+                        </span>
+
+                        <strong id="paperRequiredMargin">
+                            ₹0.00
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+                <p id="leverageExplanation"
+                   class="leverage-note"
+                   aria-live="polite">
+                    Choose leverage to see your margin and share exposure.
+                </p>
+
+
+
+                <!-- EXECUTE BUTTON -->
+
+                <button class="place-order"
+                        id="executePaperTrade"
+                    type="button"
+                        onclick="placePaperOrder()">
+
+                    BUY RELIANCE
+
+                </button>
+
+                <p id="paperTradeMessage"
+                   class="trade-message"
+                   aria-live="polite">
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+    </section>
+
+
+
+    <!-- ================= PORTFOLIO ================= -->
+
+    <section id="paperPortfolioView" class="paper-view" data-paper-view="portfolio" hidden>
+    <div class="portfolio-cards account-summary" aria-label="Paper account summary">
+        <div class="portfolio-card">
+            <small>VIRTUAL BALANCE</small>
+            <h2 id="portfolioBalance">₹1,00,000</h2>
+        </div>
+
+        <div class="portfolio-card">
+            <small>INVESTED</small>
+            <h2 id="investedAmount">₹0</h2>
+        </div>
+
+        <div class="portfolio-card profit-card" aria-live="polite">
+            <small>ACCOUNT TOTAL P/L</small>
+            <h2 id="portfolioProfit" class="green-text">+₹0.00</h2>
+        </div>
+    </div>
+
+    <div class="table-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    My Portfolio
+                </h2>
+
+                <p>
+                    Your current paper trading positions
+                </p>
+
+            </div>
+
+
+                <button class="small-trade-button"
+                    type="button"
+                    onclick="showPaperView('trade'); document.getElementById('paperOrder').scrollIntoView({behavior:'smooth',block:'center'})">
+
+                + Trade
+
+            </button>
+
+        </div>
+
+
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            STOCK
+                        </th>
+
+                        <th>
+                            QUANTITY
+                        </th>
+
+                        <th>
+                            AVG PRICE
+                        </th>
+
+                        <th>
+                            CURRENT PRICE
+                        </th>
+
+                        <th>
+                            INVESTED
+                        </th>
+
+                        <th>
+                            P&L
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="portfolioTable">
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            No holdings yet.
+                            Place a paper BUY or SELL order to get started.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    </section>
+
+
+
+    <!-- ================= TRADE HISTORY ================= -->
+
+    <section id="paperHistoryView" class="paper-view" data-paper-view="history" hidden>
+    <div class="table-panel">
+
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Trade History
+                </h2>
+
+                <p>
+                    Your recent paper trades
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            TIME
+                        </th>
+
+                        <th>
+                            STOCK
+                        </th>
+
+                        <th>
+                            TYPE
+                        </th>
+
+                        <th>
+                            PRICE
+                        </th>
+
+                        <th>
+                            QUANTITY
+                        </th>
+
+                        <th>
+                            VALUE
+                        </th>
+
+                        <th>
+                            P/L
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tradeHistoryTable">
+
+                    <tr>
+
+                        <td colspan="7">
+
+                            No trades yet.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    </div>
+    </section>
+
+    <nav class="paper-bottom-nav" aria-label="Paper trading sections">
+        <button type="button"
+                class="active"
+                aria-pressed="true"
+                data-paper-nav="trade"
+                onclick="showPaperView('trade')">
+            Trade
+        </button>
+        <button type="button"
+                aria-pressed="false"
+                data-paper-nav="portfolio"
+                onclick="showPaperView('portfolio')">
+            Portfolio &amp; P/L
+        </button>
+        <button type="button"
+                aria-pressed="false"
+                data-paper-nav="history"
+                onclick="showPaperView('history')">
+            Trade History
+        </button>
+    </nav>
+
+
+</main>
+
+
+
+<!-- Lightweight Charts -->
+
+<script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+
+
+<!-- TRADEIQ JavaScript -->
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TRADEIQ - Stocks</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="nav-logo">
+
+        <div>↗</div>
+
+        <span>
+            TRADE<span>IQ</span>
+        </span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="dashboard.HTML">
+            Dashboard
+        </a>
+
+        <a class="active"
+           href="stock.HTML">
+            Stocks
+        </a>
+
+        <a href="trading.HTML">
+            Trading
+        </a>
+
+        <a href="paper%20trading.HTML">
+            Paper Trading
+        </a>
+
+    </div>
+
+
+    <div class="nav-user">
+
+        <span>₹</span>
+
+        <div>
+
+            <small>
+                Virtual Balance
+            </small>
+
+            <strong id="navBalance">
+                ₹1,00,000
+            </strong>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="page-container">
+
+
+    <div class="page-heading">
+
+        <div>
+
+            <p class="green-text">
+                LIVE MARKET
+            </p>
+
+            <h1>
+                Stocks
+            </h1>
+
+            <p>
+                Current market prices and daily movement.
+            </p>
+
+        </div>
+
+
+        <div class="market-open">
+
+            <span></span>
+
+            <span data-market-session>MARKET OPEN</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        🔍
+
+        <input
+            id="stockSearch"
+            type="text"
+            placeholder="Search stock..."
+        >
+
+    </div>
+
+
+    <!-- STOCK TABLE -->
+
+    <div class="table-panel">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        STOCK
+                    </th>
+
+                    <th>
+                        PRICE
+                    </th>
+
+                    <th>
+                        CHANGE
+                    </th>
+
+                    <th>
+                        STATUS
+                    </th>
+
+                    <th>
+                        ACTION
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="stockTable">
+
+                <tr>
+
+                    <td colspan="5">
+                        Loading market data...
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <p class="data-note">
+
+        Market data is provided for educational
+        and paper-trading purposes.
+
+    </p>
+
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

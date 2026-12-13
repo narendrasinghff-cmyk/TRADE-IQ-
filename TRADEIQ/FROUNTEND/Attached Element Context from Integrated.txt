@@ -1,0 +1,32 @@
+Attached Element Context from Integrated Browser
+
+Element: html
+
+URL: http://127.0.0.1:5000/
+
+HTML Path: html
+
+Outer HTML:
+```html
+<html><head><meta name="color-scheme" content="light dark"><meta charset="utf-8"></head><body><pre>{
+  "message": "Stock Trading API is running"
+}
+</pre><div class="json-formatter-container"></div></body></html>
+```
+
+Dimensions:
+- top: 0px
+- left: 0px
+- width: 973px
+- height: 91px
+
+CSS:
+```css
+
+
+/* Resolved values */
+display: block;
+height: 91.3333px;
+view-transition-name: root /*UA*/;
+width: 973.333px;
+```

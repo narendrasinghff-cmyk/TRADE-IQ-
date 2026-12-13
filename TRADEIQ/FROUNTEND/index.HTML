@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TRADEIQ - Login</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body class="login-page">
+
+    <!-- BACKGROUND -->
+
+    <div class="login-background"></div>
+
+    <div class="login-overlay"></div>
+
+
+    <!-- MAIN LOGIN -->
+
+    <div class="login-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="login-intro">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ↗
+                </div>
+
+                <div>
+
+                    <h1>
+                        TRADE<span>IQ</span>
+                    </h1>
+
+                    <p>
+                        LEARN • TRADE • GROW
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <p class="market-label">
+                WELCOME TO THE MARKET
+            </p>
+
+
+            <h2>
+                Master the
+                <span>Market.</span>
+            </h2>
+
+
+            <h3>
+                One Trade at a Time.
+            </h3>
+
+
+            <p class="intro-text">
+
+                Learn stock trading, practice with
+                virtual money and understand how
+                the market works.
+
+            </p>
+
+
+            <div class="market-status">
+
+                <div>
+
+                    <b>▲</b>
+
+                    <section>
+
+                        <small>
+                            NIFTY 50
+                        </small>
+
+                        <strong id="loginNifty">
+                            Loading...
+                        </strong>
+
+                    </section>
+
+                </div>
+
+
+                <div>
+
+                    <b class="red">
+                        ▼
+                    </b>
+
+                    <section>
+
+                        <small>
+                            SENSEX
+                        </small>
+
+                        <strong id="loginSensex">
+                            Loading...
+                        </strong>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+            <div class="login-icon">
+                🔐
+            </div>
+
+            <h2>
+                Welcome Back
+            </h2>
+
+            <p class="login-subtitle">
+                Login to your trading account
+            </p>
+
+
+            <form id="loginForm">
+
+
+                <label>
+                    Username
+                </label>
+
+                <div class="input-box">
+
+                    <span>👤</span>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                    >
+
+                </div>
+
+
+                <label>
+                    Password
+                </label>
+
+                <div class="input-box">
+
+                    <span>🔒</span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                    >
+
+                    <button
+                        type="button"
+                        id="showPassword"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                        >
+
+                        Remember me
+
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <p
+                    id="loginError"
+                    class="login-error"
+                ></p>
+
+
+                <button
+                    class="login-btn"
+                    type="submit"
+                >
+
+                    LOGIN
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-divider">
+
+                <span></span>
+
+                OR
+
+                <span></span>
+
+            </div>
+
+
+            <button
+                class="demo-btn"
+                id="demoBtn"
+                type="button"
+            >
+
+                🚀 Try Demo Account
+
+            </button>
+
+
+            <p class="create-account">
+
+                Don't have an account?
+
+                <a href="#">
+                    Create Account
+                </a>
+
+            </p>
+
+
+            <div class="secure">
+
+                🔒 Secure Paper Trading Environment
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

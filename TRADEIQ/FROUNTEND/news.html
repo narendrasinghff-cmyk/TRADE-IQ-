@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Market News - TRADEIQ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            TRADE<span>IQ</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">Dashboard</a>
+            <a href="stock.html">Stocks</a>
+            <a href="trading.html">Trading</a>
+            <a href="paper-trading.html">Paper Trading</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- NEWS PAGE -->
+
+    <main class="news-page">
+
+        <div class="page-header">
+
+            <h1>📰 Market News</h1>
+
+            <p>
+                Stay updated with important stock market information.
+            </p>
+
+        </div>
+
+        <nav class="news-category-filters"
+             id="newsCategoryFilters"
+             aria-label="Choose a news category">
+        </nav>
+
+        <!-- NEWS CARDS -->
+
+        <h2 id="newsCurrentCategory" class="news-section-title"></h2>
+        <div class="news-grid" id="newsGrid" aria-live="polite">
+        </div>
+
+    </main>
+
+    <script>
+        const newsGrid = document.getElementById("newsGrid");
+        const categoryFilters = document.getElementById("newsCategoryFilters");
+        const currentCategoryHeading = document.getElementById("newsCurrentCategory");
+        const newsStatus = document.createElement("p");
+        newsStatus.className = "news-status";
+        newsStatus.setAttribute("role", "status");
+        newsStatus.setAttribute("aria-live", "polite");
+        newsStatus.textContent = "Loading the latest headlines...";
+        newsGrid.before(newsStatus);
+        const newsCategories = [
+            {
+                name: "Banking & Finance",
+                slug: "banking-finance",
+                icon: "🏦",
+            },
+            {
+                name: "Technology & IT",
+                slug: "technology-it",
+                icon: "💻",
+            },
+            {
+                name: "Commodities",
+                slug: "commodities",
+                icon: "🪙",
+            },
+            {
+                name: "Global Markets",
+                slug: "global-markets",
+                icon: "🌎",
+            },
+            {
+                name: "Economy & Policy",
+                slug: "economy-policy",
+                icon: "🏛️",
+            },
+            {
+                name: "Companies & Earnings",
+                slug: "companies-earnings",
+                icon: "🏢",
+            },
+            {
+                name: "Markets",
+                slug: "markets",
+                icon: "📈",
+            }
+        ];
+
+        let currentRequest = 0;
+
+        function createNewsCard(article, category) {
+            const card = document.createElement("article");
+            card.className = "news-card-box";
+
+            if (article.image) {
+                const image = document.createElement("img");
+                image.className = "news-image";
+                image.src = article.image;
+                image.alt = "";
+                image.loading = "lazy";
+                image.onerror = () => image.remove();
+                card.append(image);
+            } else {
+                const placeholder = document.createElement("div");
+                placeholder.className = "news-image news-image-placeholder";
+                placeholder.textContent = category.icon;
+                placeholder.setAttribute("aria-hidden", "true");
+                card.append(placeholder);
+            }
+
+            const content = document.createElement("div");
+            content.className = "news-content";
+
+            const categoryLabel = document.createElement("span");
+            categoryLabel.className = "news-category";
+            categoryLabel.textContent = category.name;
+
+            const title = document.createElement("h2");
+            title.textContent = article.title || "Untitled article";
+
+            const description = document.createElement("p");
+            const parsedDescription = new DOMParser().parseFromString(
+                article.description || "",
+                "text/html"
+            );
+            parsedDescription.body.querySelectorAll("script, style").forEach(node => node.remove());
+            description.textContent = parsedDescription.body.textContent.trim()
+                || "No summary available.";
+            const source = document.createElement("span");
+            source.className = "news-source";
+            source.textContent = article.source?.name || "Market news";
+            content.append(categoryLabel, title, description, source);
+
+            if (article.url) {
+                try {
+                    const articleUrl = new URL(article.url);
+                    if (["http:", "https:"].includes(articleUrl.protocol)) {
+                        const link = document.createElement("a");
+                        link.className = "news-read-more";
+                        link.href = articleUrl.href;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        link.textContent = "Read article";
+                        content.append(link);
+                    }
+                } catch {
+                    // Ignore malformed article URLs.
+                }
+            }
+
+            card.append(content);
+            return card;
+        }
+
+        async function loadCategoryNews(category) {
+            const requestId = ++currentRequest;
+            currentCategoryHeading.textContent = category.name;
+            newsGrid.replaceChildren();
+            newsGrid.setAttribute("aria-busy", "true");
+            newsStatus.textContent = `Loading up to 5 latest ${category.name} headlines...`;
+
+            categoryFilters.querySelectorAll(".news-filter").forEach(button => {
+                const isActive = button.dataset.category === category.slug;
+                button.classList.toggle("active", isActive);
+                button.setAttribute("aria-pressed", String(isActive));
+            });
+
+            try {
+                const response = await fetch(
+                    `/api/news?category=${encodeURIComponent(category.slug)}`
+                );
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to load this news category.");
+                }
+                if (requestId !== currentRequest) return;
+                if (!Array.isArray(data) || data.length === 0) {
+                    newsStatus.textContent = `No ${category.name} headlines are available right now.`;
+                    return;
+                }
+
+                newsGrid.replaceChildren(
+                    ...data.slice(0, 5).map(article => createNewsCard(article, category))
+                );
+                newsStatus.textContent = `Showing ${Math.min(data.length, 5)} latest ${category.name} headlines`;
+            } catch (error) {
+                if (requestId === currentRequest) {
+                    newsStatus.textContent = error.message || "Unable to load market news.";
+                }
+            } finally {
+                if (requestId === currentRequest) {
+                    newsGrid.setAttribute("aria-busy", "false");
+                }
+            }
+        }
+
+        newsCategories.forEach(category => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "news-filter";
+            button.setAttribute("aria-pressed", "false");
+            button.dataset.category = category.slug;
+            button.textContent = `${category.icon} ${category.name}`;
+            button.addEventListener("click", () => loadCategoryNews(category));
+            categoryFilters.append(button);
+        });
+
+        loadCategoryNews(newsCategories[0]);
+    </script>
+
+</body>
+
+</html>
